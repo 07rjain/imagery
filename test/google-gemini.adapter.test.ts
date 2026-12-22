@@ -14,7 +14,7 @@ describe('GoogleGeminiImageProvider', () => {
             },
           },
         },
-        { provider: 'google', model: 'gemini-3.1-flash-image-preview', apiKey: 'test', fetch, timeoutMs: 1000 },
+        { provider: 'google', model: 'gemini-nano-banana-3', apiKey: 'test', fetch, timeoutMs: 1000 },
       ),
     ).rejects.toBeInstanceOf(ImageValidationError);
   });
@@ -28,7 +28,7 @@ describe('GoogleGeminiImageProvider', () => {
           image: { data: new Uint8Array([1]), mediaType: 'image/png' },
           mask: { data: new Uint8Array([1]), mediaType: 'image/png' },
         },
-        { provider: 'google', model: 'gemini-3.1-flash-image-preview', apiKey: 'test', fetch, timeoutMs: 1000 },
+        { provider: 'google', model: 'gemini-nano-banana-3', apiKey: 'test', fetch, timeoutMs: 1000 },
       ),
     ).rejects.toBeInstanceOf(ImageCapabilityError);
   });
@@ -49,7 +49,7 @@ describe('GoogleGeminiImageProvider', () => {
         semanticMask: 'Change only the notebook color to navy.',
         image: { data: new Uint8Array([1]), mediaType: 'image/png' },
       },
-      { provider: 'google', model: 'gemini-3.1-flash-image-preview', apiKey: 'test', fetch: fetchMock as typeof fetch, timeoutMs: 1000 },
+      { provider: 'google', model: 'gemini-nano-banana-3', apiKey: 'test', fetch: fetchMock as typeof fetch, timeoutMs: 1000 },
     );
 
     expect(requestBody.contents[0].parts[0].text).toContain('Change only the notebook color to navy.');

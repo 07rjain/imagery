@@ -6,7 +6,7 @@ Errors include classes, names, and stable metadata codes.
 try {
   await client.images.inpaint({
     provider: 'google',
-    model: 'gemini-3.1-flash-image-preview',
+    model: 'gemini-nano-banana-3',
     prompt: 'Edit this image',
     image,
     mask,

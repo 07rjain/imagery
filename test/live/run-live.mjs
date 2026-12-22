@@ -67,7 +67,7 @@ if (geminiKey) {
   geminiFlashSource = await runCase('gemini.flash.generate', async () => {
     const response = await client.images.generate({
       provider: 'google',
-      model: 'gemini-3.1-flash-image-preview',
+      model: 'gemini-nano-banana-3',
       prompt: 'A clean product photo of a green notebook on a white desk.',
       aspectRatio: '1:1',
       providerOptions: { google: { responseModalities: ['IMAGE'] } },
@@ -78,7 +78,7 @@ if (geminiKey) {
   await runCase('gemini.pro.generate', async () => {
     const response = await client.images.generate({
       provider: 'google',
-      model: 'gemini-3-pro-image-preview',
+      model: 'gemini-3-pro-image',
       prompt: 'A clean product photo of a yellow notebook on a white desk.',
       aspectRatio: '1:1',
       providerOptions: { google: { responseModalities: ['IMAGE'] } },
@@ -90,7 +90,7 @@ if (geminiKey) {
     await runCase('gemini.flash.edit', async () => {
       const response = await client.images.edit({
         provider: 'google',
-        model: 'gemini-3.1-flash-image-preview',
+        model: 'gemini-nano-banana-3',
         prompt: 'Keep the same notebook and change the desk to light oak wood.',
         inputImages: [geminiFlashSource.image],
         aspectRatio: '1:1',
@@ -102,7 +102,7 @@ if (geminiKey) {
     await runCase('gemini.flash.semantic-inpaint', async () => {
       const response = await client.images.inpaint({
         provider: 'google',
-        model: 'gemini-3.1-flash-image-preview',
+        model: 'gemini-nano-banana-3',
         prompt: 'Edit the supplied product image.',
         image: geminiFlashSource.image,
         semanticMask: 'Replace only the notebook cover color with navy blue while preserving the desk and perspective.',

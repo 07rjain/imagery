@@ -26,6 +26,14 @@ try {
       "const response = await client.images.generate({ prompt: 'fixture' });",
       "if (response.images.length !== 1) throw new Error('mock image generation failed');",
       "if (!listImageModels().some((model) => model.id === 'gpt-image-2')) throw new Error('model export failed');",
+      "const gemini = new ImageClient({ defaultProvider: 'google', apiKeys: { google: 'mock-key' }, fetch: async (url, init) => {",
+      "  if (new URL(String(url)).pathname !== '/v1beta/models/gemini-nano-banana-3:generateContent') throw new Error('wrong Google model');",
+      "  const parts = JSON.parse(init.body).contents[0].parts;",
+      "  if (!parts[0].text.includes('Change only the moon.') || parts[1].inlineData.mimeType !== 'image/webp') throw new Error('wrong inpaint payload');",
+      "  return Response.json({ candidates: [{ content: { parts: [{ inlineData: { data: 'AQID', mimeType: 'image/png' } }] } }] });",
+      "} });",
+      "const edited = await gemini.images.inpaint({ prompt: 'Make a crescent.', semanticMask: 'Change only the moon.', image: { data: new Uint8Array([1]), mediaType: 'image/webp' } });",
+      "if (edited.model !== 'gemini-nano-banana-3' || edited.images[0]?.data[2] !== 3) throw new Error('Google inpaint response failed');",
     ].join('\n'),
   );
   await exec('node', ['consumer.mjs'], { cwd: temp, env });

@@ -82,7 +82,10 @@ export class ImageClient {
     const provider = options.provider ?? this.options.defaultProvider ?? 'openai';
     const model = options.model ?? this.options.defaultModel ?? defaultModelForProvider(provider);
     const fallback = mergeFallback(this.options.fallback, options.fallback);
-    const candidates = [{ provider, model }, ...(fallback.enabled ? fallback.candidates ?? [] : [])];
+    const candidates = [{ provider, model }, ...(fallback.enabled ? fallback.candidates ?? [] : [])].map((candidate) => ({
+      ...candidate,
+      model: getImageModel(candidate.model)?.id ?? candidate.model,
+    }));
     const fallbackTrace: ImageFallbackTrace[] = [];
     const started = Date.now();
     let lastError: unknown;
@@ -203,7 +206,7 @@ function validatePrompt(prompt: string): void {
 }
 
 function defaultModelForProvider(provider: ImageProvider): string {
-  if (provider === 'google') return 'gemini-3.1-flash-image-preview';
+  if (provider === 'google') return 'gemini-nano-banana-3';
   if (provider === 'mock') return 'mock-image';
   return 'gpt-image-2';
 }
