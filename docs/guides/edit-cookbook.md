@@ -34,7 +34,7 @@ Less restrictive Google thresholds require an explicit opt-in:
 ```ts
 await client.images.inpaint({
   provider: 'google',
-  model: 'gemini-3.1-flash-image-preview',
+  model: 'gemini-nano-banana-3',
   prompt,
   image,
   semanticMask: 'Change only the background.',
@@ -56,7 +56,7 @@ Order input images deliberately and use roles for your own app-level clarity:
 ```ts
 await client.images.edit({
   provider: 'google',
-  model: 'gemini-3.1-flash-image-preview',
+  model: 'gemini-nano-banana-3',
   prompt: 'Use the product from image 1 and lighting from image 2.',
   inputImages: [
     { data: productBytes, mediaType: 'image/png', role: 'base' },

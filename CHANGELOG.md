@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Replace retired Google previews with `gemini-nano-banana-3` (the Google default) and `gemini-3-pro-image`.
+- Resolve the existing `nano-banana` and `nano-banana-pro` aliases to canonical model IDs before transport. Explicit retired IDs are rejected instead of silently changing models.
+- Keep Gemini inpainting prompt-based; the SDK still rejects pixel masks on the Google adapter.
+
 ## 0.3.1
 
 - Fixed OpenAI inpaint requests so `semanticMask` is included as an edit instruction.

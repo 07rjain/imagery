@@ -1,13 +1,13 @@
 # Imagery
 
-[![Version](https://img.shields.io/badge/version-0.3.1-blue.svg)](https://github.com/07rjain/imagery/releases)
+[![Version](https://img.shields.io/badge/version-0.4.0-blue.svg)](https://github.com/07rjain/imagery/releases)
 [![CI](https://github.com/07rjain/imagery/actions/workflows/ci.yml/badge.svg)](https://github.com/07rjain/imagery/actions/workflows/ci.yml)
 [![Pages](https://github.com/07rjain/imagery/actions/workflows/pages.yml/badge.svg)](https://github.com/07rjain/imagery/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Imagery is a provider-agnostic TypeScript library for image generation, image editing, and inpainting across OpenAI GPT Image and Google Gemini image models.
 
-Current version: `0.3.1`
+Current version: `0.4.0`
 
 The v1 API is intentionally small and explicit:
 
@@ -86,7 +86,7 @@ Both provider adapters support reference-image edits where the selected model su
 ```ts
 const edited = await client.images.edit({
   provider: 'google',
-  model: 'gemini-3.1-flash-image-preview',
+  model: 'gemini-nano-banana-3',
   prompt: 'Combine the product from the first image with the lighting from the second image.',
   inputImages: [
     { data: firstImageBytes, mediaType: 'image/png' },
@@ -114,7 +114,7 @@ Google Gemini image models support semantic inpainting in v1:
 ```ts
 await client.images.inpaint({
   provider: 'google',
-  model: 'gemini-3.1-flash-image-preview',
+  model: 'gemini-nano-banana-3',
   prompt: 'Edit the supplied product photo.',
   image: { data: productBytes, mediaType: 'image/jpeg' },
   semanticMask: 'Change only the product color to navy blue.',
@@ -128,8 +128,10 @@ Passing a pixel mask to a Google model throws an `ImageCapabilityError`.
 | Provider | Model | Notes |
 | --- | --- | --- |
 | OpenAI | `gpt-image-2` | Generate, edit, pixel-mask inpaint, semantic inpaint |
-| Google Gemini API | `gemini-3-pro-image-preview` | Generate, edit, semantic inpaint |
-| Google Gemini API | `gemini-3.1-flash-image-preview` | Generate, edit, semantic inpaint |
+| Google Gemini API | `gemini-3-pro-image` | Generate, edit, semantic inpaint |
+| Google Gemini API | `gemini-nano-banana-3` | Generate, edit, semantic inpaint |
+
+The retired Gemini preview IDs are no longer accepted. Migrate to `gemini-nano-banana-3` (the Google default) or `gemini-3-pro-image` for the former Pro preview. The `nano-banana` and `nano-banana-pro` aliases resolve to these stable IDs. Imagery's Google adapter supports prompt-based editing, not pixel masks.
 
 Google support targets the Gemini API, not Google Cloud Vertex AI, Gemini Enterprise, or enterprise agent platform APIs.
 

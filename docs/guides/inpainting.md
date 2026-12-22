@@ -13,7 +13,7 @@ Google Gemini image models support semantic inpainting in v1 through `semanticMa
 ```ts
 await client.images.inpaint({
   provider: 'google',
-  model: 'gemini-3.1-flash-image-preview',
+  model: 'gemini-nano-banana-3',
   prompt: 'Edit the supplied product photo.',
   image: { data: productBytes, mediaType: 'image/jpeg' },
   semanticMask: 'Change only the product color to navy blue.',

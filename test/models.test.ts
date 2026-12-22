@@ -6,7 +6,7 @@ describe('model registry helpers', () => {
     expect(getModelsSupporting({ operation: 'inpaint', maskType: 'pixel' }).map((model) => model.id)).toContain('gpt-image-2');
     expect(getModelsSupporting({ operation: 'inpaint', maskType: 'pixel' }).some((model) => model.provider === 'google')).toBe(false);
     expect(getModelsSupporting({ operation: 'edit', minInputImages: 2 }).map((model) => model.id)).toEqual(
-      expect.arrayContaining(['gpt-image-2', 'gemini-3-pro-image-preview', 'gemini-3.1-flash-image-preview']),
+      expect.arrayContaining(['gpt-image-2', 'gemini-3-pro-image', 'gemini-nano-banana-3']),
     );
   });
 });
